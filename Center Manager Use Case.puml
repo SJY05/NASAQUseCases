@@ -1,0 +1,37 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Center Manager" as CM
+
+rectangle "Center Management System" {
+
+  usecase "View Center Dashboard" as UC1
+  usecase "Monitor Departments & Services" as UC2
+  usecase "Monitor Staff Tasks & Performance" as UC3
+  
+
+  usecase "View Beneficiary & Service Records" as UC4
+  usecase "View Annual Beneficiary Report" as UC5
+  usecase "View Emergency History" as UC6
+
+  usecase "Generate Reports & Performance Indicators" as UC7
+  usecase "Download Reports" as UC8
+
+  usecase "View Beneficiary Files" as UC9
+}
+
+CM --> UC1
+CM --> UC2
+CM --> UC3
+CM --> UC4
+CM --> UC5
+CM --> UC6
+CM --> UC7
+CM --> UC9
+
+
+UC7 <.. UC8 : <<extend>>
+
+
+@enduml

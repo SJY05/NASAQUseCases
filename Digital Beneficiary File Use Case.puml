@@ -1,0 +1,175 @@
+@startuml
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 40
+
+skinparam actor {
+    BackgroundColor white
+    BorderColor black
+}
+
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+}
+
+' =========================================================
+' GENERAL ACTOR
+' =========================================================
+
+actor "System User" as USER
+
+
+' =========================================================
+' SPECIALIZED ACTORS
+' =========================================================
+
+actor "Center Manager" as CM
+actor "Female Section Manager" as FSM
+actor "Site Manager" as SM
+
+actor "Doctor" as DOC
+actor "Nurse" as NUR
+actor "Pharmacist" as PHA
+actor "Psychologist" as PSY
+
+actor "Physiotherapy\nSupervisor" as PTS
+actor "Physiotherapy\nTrainer" as PTT
+actor "Nutritionist" as NUT
+
+actor "Social Worker" as SW
+actor "Care & Services\nMonitor" as CSM
+actor "Care Supervisor" as CS
+actor "Emergency /\nAmbulance" as EMS
+
+
+' =========================================================
+' DIGITAL BENEFICIARY FILE
+' =========================================================
+
+rectangle "DIGITAL BENEFICIARY FILE" {
+
+    usecase "View Beneficiary File" as VIEW
+
+    usecase "Update Beneficiary\nInformation" as PERSONAL
+
+    usecase "Manage Medical\nRecord" as MEDICAL
+
+    usecase "Manage Nursing\nFollow-up" as NURSING
+
+    usecase "Manage Psychological\nRecord" as PSYREC
+
+    usecase "Manage Physiotherapy\nRecord" as PHYSIO
+
+    usecase "Manage Training\nRecord" as TRAINING
+
+    usecase "Manage Nutrition\nRecord" as NUTRITION
+
+    usecase "Manage Social\nRecord" as SOCIAL
+
+    usecase "Manage Care Service\nRecords" as CARE
+
+    usecase "View Emergency\nInformation" as EMERGENCY
+}
+
+
+' =========================================================
+' GENERAL ACCESS
+' All system users can access the beneficiary file
+' according to their authorization.
+' =========================================================
+
+USER --> VIEW
+
+
+' =========================================================
+' SPECIALIZED PERMISSIONS
+' =========================================================
+
+DOC --> MEDICAL
+
+NUR --> NURSING
+
+PSY --> PSYREC
+
+PTS --> PHYSIO
+
+PTT --> TRAINING
+
+NUT --> NUTRITION
+
+SW --> PERSONAL
+SW --> SOCIAL
+
+CSM --> CARE
+
+EMS --> EMERGENCY
+
+
+' =========================================================
+' ACTOR GENERALIZATION
+' Specialized actors inherit general file access
+' =========================================================
+
+CM --|> USER
+FSM --|> USER
+SM --|> USER
+
+DOC --|> USER
+NUR --|> USER
+PHA --|> USER
+PSY --|> USER
+
+PTS --|> USER
+PTT --|> USER
+NUT --|> USER
+
+SW --|> USER
+CSM --|> USER
+CS --|> USER
+EMS --|> USER
+
+
+' =========================================================
+' POSITIONING
+' =========================================================
+
+' General user above the file
+USER -[hidden]down- VIEW
+
+
+' =========================================================
+' LEFT SIDE - Management & Administrative Roles
+' =========================================================
+
+CM -[hidden]down- FSM
+FSM -[hidden]down- SM
+
+SW -[hidden]down- CSM
+CSM -[hidden]down- CS
+
+
+' =========================================================
+' RIGHT SIDE - Clinical & Rehabilitation Roles
+' =========================================================
+
+DOC -[hidden]down- NUR
+NUR -[hidden]down- PHA
+PHA -[hidden]down- PSY
+
+PTS -[hidden]down- PTT
+PTT -[hidden]down- NUT
+
+
+' =========================================================
+' LOWER / SERVICE ROLES
+' =========================================================
+
+CSM -[hidden]right- EMS
+
+@enduml

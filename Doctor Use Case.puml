@@ -1,0 +1,68 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Doctor" as D
+
+rectangle "Medical Management" {
+
+  usecase "Access Digital Beneficiary File" as UC1
+
+  usecase "View Medical Information" as UC2
+  usecase "View Medical History" as UC3
+  usecase "View Diagnosis" as UC4
+  usecase "View Current Medications" as UC5
+
+  usecase "Record Diagnosis" as UC6
+  usecase "Record Medical & Personal History" as UC7
+
+  usecase "Record Medical Examination" as UC8
+  usecase "Record Vital Signs & Medical Condition" as UC9
+
+  usecase "Manage Medications" as UC10
+  usecase "Add Medication" as UC11
+  usecase "Update Medication" as UC12
+  usecase "Specify Dose, Route & Frequency" as UC13
+
+  usecase "Request Laboratory Tests" as UC14
+  usecase "Record Laboratory Results" as UC15
+
+  usecase "Create Medical Referral" as UC16
+  usecase "Record Medical Instructions & Recommendations" as UC17
+
+  usecase "Prepare Hospital Information & Emergency Data" as UC18
+
+  usecase "Follow Up Beneficiary Medically" as UC19
+  usecase "Update Medical Changes" as UC20
+
+  usecase "Generate Annual Medical Report" as UC21
+  usecase "View Emergency Visit History" as UC22
+}
+
+D --> UC1
+D --> UC2
+D --> UC3
+D --> UC4
+D --> UC5
+D --> UC6
+D --> UC7
+D --> UC8
+D --> UC9
+D --> UC10
+D --> UC14
+D --> UC15
+D --> UC16
+D --> UC17
+D --> UC18
+D --> UC19
+D --> UC20
+D --> UC21
+D --> UC22
+UC10 <.. UC11 : <<extend>>
+UC10 <.. UC12 : <<extend>>
+UC10 <.. UC13 : <<extend>>
+
+
+UC16 ..> UC17 : <<include>>
+
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Pharmacist" as PHA
+
+rectangle "Pharmacy Management" {
+
+usecase "Access Digital Beneficiary File" as UC1
+usecase "View Medication Orders" as UC2
+usecase "Review Medication Orders & Changes" as UC3
+usecase "View Medication Information" as UC4
+usecase "Prepare Medications" as UC5
+usecase "Dispense & Record Medications" as UC6
+usecase "View Medication History" as UC7
+
+
+}
+
+PHA --> UC1
+PHA --> UC2
+PHA --> UC3
+PHA --> UC4
+PHA --> UC5
+PHA --> UC6
+PHA --> UC7
+
+
+
+
+@enduml

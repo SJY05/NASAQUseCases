@@ -1,0 +1,44 @@
+@startuml
+left to right direction
+
+skinparam linetype ortho
+skinparam nodesep 50
+skinparam ranksep 100
+
+
+actor "   Catering Supply\n Contract Supervision" as CSCS
+actor "           Security\n Contract Supervisor" as SCS
+
+
+
+' =========================================================
+' CONTRACT SUPERVISION
+' =========================================================
+
+rectangle "CONTRACT SUPERVISION" {
+usecase "View Contracts" as UC1
+usecase "Monitor Contract Services" as UC2
+usecase "Monitor Contract Performance" as UC3
+usecase "Record Contract Issues" as UC4
+usecase "Generate Contract Reports" as UC5
+usecase "Monitor Catering Contract" as UC6
+usecase "Monitor Security Contract" as UC7
+
+}
+
+
+CSCS --> UC1
+CSCS --> UC2
+CSCS --> UC3
+CSCS --> UC4
+CSCS --> UC5
+CSCS --> UC6
+
+SCS --> UC1
+SCS --> UC2
+SCS --> UC3
+SCS --> UC4
+SCS --> UC5
+SCS --> UC7
+
+@enduml

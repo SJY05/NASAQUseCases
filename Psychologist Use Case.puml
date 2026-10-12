@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Psychologist" as P
+
+rectangle "Psychological Management" {
+
+  usecase "Access Digital Beneficiary File" as UC1
+
+  usecase "Create Case Study" as UC2
+  usecase "Update Case Study" as UC3
+  usecase "View Case History" as UC4
+
+  usecase "Record Psychological Assessment" as UC5
+  usecase "Record Mental & Psychological Status" as UC6
+
+  usecase "Create Psychological Report" as UC7
+  usecase "Update Psychological Report" as UC8
+  usecase "Download Psychological Report" as UC10
+  usecase "View Psychological Report" as UC11
+
+  usecase "Update Psychological Treatment Plan" as UC12
+  usecase "Update Psychological Status Annually" as UC13
+
+  usecase "Psychiatric Medication Update" as UC14
+  usecase "Treatment Plan Update" as UC15
+}
+
+P --> UC1
+P --> UC2
+P --> UC3
+P --> UC4
+P --> UC5
+P --> UC6
+P --> UC7
+P --> UC8
+P --> UC11
+P --> UC12
+P --> UC13
+P --> UC14
+P --> UC15
+
+UC11 <.. UC10 : <<extend>>
+UC7 <.. UC11 : <<extend>>
+UC8 <.. UC11 : <<extend>>
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Nurse" as N
+
+rectangle "Nursing Management" {
+
+  usecase "Access Digital Beneficiary File" as UC1
+  usecase "View Beneficiary Medical Information" as UC2
+  usecase "View Daily Follow-up" as UC3
+
+  usecase "Record Vital Signs" as UC4
+  usecase "Monitor Vital Signs" as UC5
+  usecase "Record Nursing Notes" as UC6
+
+  usecase "View Electronic Medication Schedule" as UC7
+  usecase "Record Medication Administration" as UC8
+  usecase "Record Nurse Name & Administration Time" as UC9
+
+  usecase "View Medication Dose, Route & Frequency" as UC10
+
+  usecase "Create Medical Referral" as UC11
+  usecase "Transfer Special Case to Clinic" as UC12
+}
+
+N --> UC1
+N --> UC2
+N --> UC3
+N --> UC4
+N --> UC5
+N --> UC6
+N --> UC7
+N --> UC8
+N --> UC10
+N --> UC11
+
+UC8 ..> UC9 : <<include>>
+UC7 ..> UC10 : <<include>>
+UC11 <.. UC12 : <<extend>>
+
+@enduml

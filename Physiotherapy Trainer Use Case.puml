@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Physiotherapy Trainer" as PT
+
+rectangle "Physiotherapy Training Management" {
+
+  usecase "Access Beneficiary Physiotherapy File" as UC1
+
+  usecase "View Individual Training Plan" as UC2
+  usecase "Create Individual Training Plan" as UC3
+  usecase "Update Individual Training Plan" as UC4
+
+  usecase "Define Individual Goals" as UC5
+  usecase "Follow Individual Goals" as UC6
+
+  usecase "Record Training Session" as UC8
+  usecase "Monitor Beneficiary Performance" as UC9
+
+  usecase "Evaluate Skills" as UC10
+  usecase "Record Skill Proficiency" as UC11
+
+  usecase "Record Monthly Progress" as UC12
+  usecase "Generate Monthly Follow-up" as UC13
+}
+
+PT --> UC1
+PT --> UC2
+PT --> UC3
+PT --> UC4
+PT --> UC5
+PT --> UC6
+PT --> UC8
+PT --> UC9
+PT --> UC10
+PT --> UC11
+PT --> UC12
+PT --> UC13
+
+UC3 ..> UC5 : <<include>>
+UC6 ..> UC5 : <<include>>
+UC10 ..> UC11 : <<include>>
+UC12 <.. UC13 : <<include>>
+
+@enduml

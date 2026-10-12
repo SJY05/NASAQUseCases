@@ -1,0 +1,63 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Emergency / Ambulance Staff" as EA
+
+rectangle "Emergency Access" {
+
+    usecase "Scan Beneficiary Barcode" as UC1
+    usecase "Retrieve Beneficiary File" as UC2
+
+    usecase "View Beneficiary Identity" as UC3
+    usecase "View Medical History" as UC4
+    usecase "View Diagnosis" as UC5
+    usecase "View Current Medications" as UC6
+    usecase "View Vital Signs" as UC7
+
+    usecase "View IQ Percentage" as UC8
+    usecase "View Intellectual Delay Percentage" as UC9
+
+    usecase "View Latest Medical Changes" as UC10
+
+    usecase "Share Medical Information with Paramedic" as UC11
+    usecase "Share Medical Information with Hospital Before Arrival" as UC12
+}
+
+
+' =========================================================
+' ACTOR ACCESS
+' =========================================================
+
+EA --> UC1
+EA --> UC2
+EA --> UC3
+EA --> UC4
+EA --> UC5
+EA --> UC6
+EA --> UC7
+EA --> UC8
+EA --> UC9
+EA --> UC10
+EA --> UC11
+EA --> UC12
+
+
+' =========================================================
+' REQUIRED RELATION
+' =========================================================
+
+UC1 ..> UC2 : <<include>>
+
+
+' =========================================================
+' ACCESS NOTE
+' =========================================================
+
+note right of UC2
+Emergency access is read-only.
+The displayed information represents
+the latest available medical status.
+end note
+
+@enduml

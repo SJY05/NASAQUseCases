@@ -1,0 +1,58 @@
+@startuml
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 35
+
+
+actor "Service Monitor" as SM
+
+rectangle "Care & Services Monitoring System" {
+
+    usecase "View Care Monitoring\nDashboard" as UC1
+
+    usecase "View Dormitories" as UC2
+
+    usecase "View Beneficiaries\nby Dormitory" as UC3
+
+    usecase "View Care Staff\nby Dormitory" as UC4
+
+    usecase "Review Assigned\nCare Tasks" as UC5
+
+    usecase "Check Care Task\nCompletion" as UC6
+
+    usecase "Monitor Daily\nCare Services" as UC7
+
+    usecase "Record Task\nStatus" as UC8
+
+    usecase "Record Monitoring\nNotes" as UC9
+
+    usecase "Review Care Task\nStatus" as UC10
+
+    usecase "Review Beneficiary\nService Status" as UC11
+
+    usecase "Record Care & Cleaning Material Usage" as UC12
+}
+
+
+' =========================================================
+' SERVICE MONITOR FUNCTIONS
+' =========================================================
+
+SM --> UC1
+SM --> UC2
+SM --> UC3
+SM --> UC4
+SM --> UC5
+SM --> UC6
+SM --> UC7
+SM --> UC8
+SM --> UC9
+SM --> UC10
+SM --> UC11
+SM --> UC12
+@enduml

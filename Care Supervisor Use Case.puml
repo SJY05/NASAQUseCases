@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Care Supervisor" as CS
+
+rectangle "Care Supervision" {
+
+  usecase "View Dormitory Service Needs" as UC1
+
+  usecase "View Tasks & Services" as UC2
+  
+  usecase "Record Service Completion" as UC3
+
+  usecase "Add Service Notes" as UC4
+
+}
+
+CS --> UC1
+CS --> UC2
+CS --> UC3
+CS --> UC4
+
+
+UC3 <.. UC4 : <<extend>>
+
+@enduml

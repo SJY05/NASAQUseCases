@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Care Warehouse\n    Supervisor" as CWS
+
+rectangle "Care Warehouse Management" {
+
+usecase "View & Manage Care Inventory" as UC1
+usecase "Determine Material Needs" as UC2
+usecase "Request & Record Material Distribution" as UC3
+usecase "Generate Inventory Report" as UC4
+
+}
+
+CWS --> UC1
+CWS --> UC2
+CWS --> UC3
+CWS --> UC4
+
+
+
+
+@enduml
