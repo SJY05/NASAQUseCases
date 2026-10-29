@@ -1,0 +1,110 @@
+@startuml
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 70
+skinparam actorStyle awesome
+
+actor "Medical Department\n Supervisor" as DS
+actor "Medical Department \nDoctor" as D
+actor "Nursing Supervisor" as CMS
+actor "Nurse" as N
+actor "Pharmacist" as P
+
+' Layout
+DS -[hidden]down- D
+D -[hidden]right- CMS
+CMS -[hidden]right- N
+N -[hidden]right- P
+
+' Inheritance
+DS <|-down- D
+DS <|-down- CMS
+DS <|-down- N
+DS <|-down- P
+
+rectangle "Medical Department Management" {
+
+  ' Supervisor Tasks
+  usecase "View Dashboard" as UC_Dashboard
+  usecase "Reports Management" as UC_Report
+  usecase "Monitor & Review Nursing & Pharmacy Tasks" as DS_Monitor
+
+  usecase "Record Medical History & Exam" as CMS_History
+  usecase "Record Vital Signs & Lab Results" as CMS_Vitals
+  usecase "Prepare Emergency Data" as CMS_Emergency
+
+  usecase "View Medical Info & History" as D_View
+  usecase "Record Diagnosis" as D_Diagnosis
+  usecase "Manage Medications" as D_Meds
+  usecase "Request Lab Tests" as D_LabTests
+  usecase "Manage Medical Referrals" as D_Referral
+  usecase "Generate Annual Report" as D_Report
+  usecase "View Emergency History" as D_Emergency
+
+  ' تجميع المهام الثلاث الممتدة لتقريبها وبقائها في عمود واحد قريب
+  together {
+    usecase "Specify Dose & Frequency" as D_Dose
+    usecase "Update Medication" as D_UpdateMed
+    usecase "Add Medication" as D_AddMed
+  }
+
+  usecase "Record Medical Instructions" as D_Instructions
+
+  usecase "View Patient Follow-up" as N_FollowUp
+  usecase "Record Vital Signs" as N_Vitals
+
+  usecase "Manage Medication Orders & History" as P_Orders
+  usecase "Document Dispensing" as P_Dispense
+}
+
+' Connections
+DS --> UC_Dashboard
+DS --> UC_Report
+DS --> DS_Monitor
+
+D --> D_View
+D --> D_Diagnosis
+D --> D_Meds
+D --> D_LabTests
+D --> D_Referral
+D --> D_Report
+D --> D_Emergency
+
+' تقريب خطوط extend بدون إجبارها على النزول لأسفل
+D_Meds <.. D_Dose : <<extend>>
+D_Meds <.. D_UpdateMed : <<extend>>
+D_Meds <.. D_AddMed : <<extend>>
+
+D_Referral ..> D_Instructions : <<include>>
+
+CMS --> CMS_History
+CMS --> CMS_Vitals
+CMS --> CMS_Emergency
+
+N --> N_FollowUp
+N --> N_Vitals
+
+P --> P_Orders
+P --> P_Dispense
+
+D_Meds ..> P_Orders : <<include>>
+
+' الملاحظة فوق المشرف
+note top of DS
+  Inherited by all:
+- View Dashboard
+- Manage Reports
+  
+  Exclusive to DS (Not Inherited):
+- Monitor & Review Tasks
+end note
+
+' إجبار المهام الأربع على البقاء في صف أفقي واحد أمام المشرف
+UC_Dashboard -[hidden]right- UC_Report
+UC_Report -[hidden]right- DS_Monitor
+
+@enduml
