@@ -1,19 +1,20 @@
+
 @startuml
 left to right direction
 skinparam packageStyle rectangle
-
+skinparam linetype polyline
 actor "Female Section Manager" as FSM
 
 rectangle "Female Section Management System" {
 
-  usecase "View Female Section Dashboard" as UC1
+  usecase "Female Section Manager Dashboard" as UC1
   usecase "Monitor Female Departments & Services" as UC2
   usecase "Monitor Staff Tasks & Performance" as UC3
 
   usecase "Review Requests" as UC4
   usecase "Forward Requests to Center Manager" as UC5
 
-  usecase "Generate Female Section Reports" as UC6
+  usecase "Reports [Female Section] Management" as UC6
   usecase "Download Reports" as UC7
 
   usecase "View Female Inventory & Quantities" as UC8
@@ -22,8 +23,8 @@ rectangle "Female Section Management System" {
   usecase "Record Material Consumption & Needs" as UC11
   usecase "Track Female Care & Cleaning Materials" as UC12
 
-  usecase "Maintenance and Care Contracts" as UC13
-  usecase "View Beneficiary Files" as UC14
+  usecase "Maintenance and Care Contracts Management" as UC13
+  usecase "View Patient Folders" as UC14
 }
 
 FSM --> UC1
@@ -39,7 +40,7 @@ FSM --> UC12
 FSM --> UC13
 FSM --> UC14
 
-UC4 <.. UC5 : <<extend>>
-UC6 <.. UC7 : <<extend>>
+UC5 ..> UC4 : <<extend>>
+UC7 ..> UC6 : <<extend>>
 
 @enduml

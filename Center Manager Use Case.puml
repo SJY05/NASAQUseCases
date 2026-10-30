@@ -6,19 +6,18 @@ actor "Center Manager" as CM
 
 rectangle "Center Management System" {
 
-  usecase "View Center Dashboard" as UC1
-  usecase "Monitor Departments & Services" as UC2
-  usecase "Monitor Staff Tasks & Performance" as UC3
-  
+  usecase "Center Manager Dashboard" as UC1
+  usecase "Departments & Services Management" as UC2
+  usecase "Staff Tasks & Performance Management" as UC3
 
-  usecase "View Beneficiary & Service Records" as UC4
-  usecase "View Annual Beneficiary Report" as UC5
-  usecase "View Emergency History" as UC6
+  usecase "Patient & Service Records Management" as UC4
+  usecase "reports [Annual Patient] management" as UC5
+  usecase "Emergency History Management" as UC6
 
-  usecase "Generate Reports & Performance Indicators" as UC7
+  usecase "reports [Performance Indicators] management" as UC7
   usecase "Download Reports" as UC8
 
-  usecase "View Beneficiary Files" as UC9
+  usecase "View Patient Folders" as UC9
 }
 
 CM --> UC1
@@ -30,8 +29,6 @@ CM --> UC6
 CM --> UC7
 CM --> UC9
 
-
 UC7 <.. UC8 : <<extend>>
-
 
 @enduml
