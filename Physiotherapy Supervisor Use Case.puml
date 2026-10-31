@@ -2,43 +2,35 @@
 left to right direction
 skinparam packageStyle rectangle
 
-actor "Physiotherapy\n  Supervisor" as PS
+actor "Physiotherapy \n Supervisor" as PS
 
 rectangle "Physiotherapy Management" {
 
-  usecase "Access Digital Beneficiary File" as UC1
+  usecase "View Physiotherapy \n Dashboard" as UC1
 
-  usecase "Receive Physiotherapy Referral" as UC2
+  usecase "Physiotherapy Referral\nManagement" as UC2
 
-  usecase "Assess Beneficiary" as UC3
+  usecase "Patient Assessment" as UC3
 
-  usecase "Manage Treatment Plan" as UC4
+  usecase "Treatment Plan \n Management" as UC4
 
-  usecase "Schedule Physiotherapy Sessions" as UC5
+  usecase "Physiotherapy Session \n Management" as UC5
 
-  usecase "Manage Physiotherapy Sessions" as UC6
+  usecase "Patient Progress and \n Discharge Management" as UC6
 
-  usecase "Monitor Beneficiary Progress" as UC7
+  usecase "Physiotherapy Equipment \n Management" as UC7
 
-  usecase "Create Physiotherapy Referrals" as UC8
+  usecase "Physiotherapy Reports Management" as UC8
 
-  usecase "Manage Physiotherapy Equipment" as UC9
-
-  usecase "Discharge Beneficiary" as UC10
-
-  usecase "View Physiotherapy Statistics" as UC11
 }
 
-PS --> UC1
-PS --> UC2
-PS --> UC3
-PS --> UC4
-PS --> UC5
-PS --> UC6
-PS --> UC7
-PS --> UC8
-PS --> UC9
-PS --> UC10
-PS --> UC11
+PS -- UC1
+PS -- UC2
+PS -- UC3
+PS -- UC4
+PS -- UC5
+PS -- UC6
+PS -- UC7
+PS -- UC8
 
 @enduml
