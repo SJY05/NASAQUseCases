@@ -1,3 +1,4 @@
+
 @startuml
 left to right direction
 skinparam packageStyle rectangle
@@ -6,18 +7,13 @@ actor "Center Manager" as CM
 
 rectangle "Center Management System" {
 
-  usecase "Center Manager Dashboard" as UC1
+  usecase "View Center Manager Dashboard" as UC1
   usecase "Departments & Services Management" as UC2
   usecase "Staff Tasks & Performance Management" as UC3
 
   usecase "Patient & Service Records Management" as UC4
-  usecase "reports [Annual Patient] management" as UC5
+  usecase "Center Management Report Management" as UC5
   usecase "Emergency History Management" as UC6
-
-  usecase "reports [Performance Indicators] management" as UC7
-  usecase "Download Reports" as UC8
-
-  usecase "View Patient Folders" as UC9
 }
 
 CM --> UC1
@@ -26,9 +22,5 @@ CM --> UC3
 CM --> UC4
 CM --> UC5
 CM --> UC6
-CM --> UC7
-CM --> UC9
-
-UC7 <.. UC8 : <<extend>>
 
 @enduml
