@@ -2,23 +2,24 @@
 left to right direction
 skinparam packageStyle rectangle
 
-actor "Care Warehouse\n    Supervisor" as CWS
+actor "Care Warehouse\nSupervisor" as CWS
 
 rectangle "Care Warehouse Management" {
 
 usecase "View & Manage Care Inventory" as UC1
 usecase "Determine Material Needs" as UC2
 usecase "Request & Record Material Distribution" as UC3
-usecase "Generate Inventory Report" as UC4
+usecase "Generate & View Inventory Report" as UC4
+usecase "View Dashboard" as UC5
+usecase "Download Inventory Report" as UC6
 
+UC6 ..> UC4 : <<extend>>
 }
 
 CWS --> UC1
 CWS --> UC2
 CWS --> UC3
 CWS --> UC4
-
-
-
+CWS --> UC5
 
 @enduml
