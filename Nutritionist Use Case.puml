@@ -19,7 +19,6 @@ rectangle "Nutrition Management" {
 
 }
 
-NUT -- Folder
 NUT -- Card
 NUT -- Assessment
 NUT -- Plan
