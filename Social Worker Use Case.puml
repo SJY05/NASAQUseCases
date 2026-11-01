@@ -1,36 +1,28 @@
 @startuml
 left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing false
 skinparam packageStyle rectangle
 
 actor "Social Worker" as SW
 
 rectangle "Social Case Management" {
 
-  usecase "Access Digital Beneficiary File" as UC1
+    usecase "Social Reports\nManagement" as Reports
+    usecase "Social Case Information\nManagement" as Information
+    usecase "Social Case Notes\nManagement" as Notes
+    usecase "Medical Information Linkage\nManagement" as Medical
+    usecase "Social Case Follow-up\nManagement" as FollowUp
+    usecase "View Social Worker\nDashboard" as Dashboard
 
-  usecase "View Social Information" as UC3
-  usecase "Update Social Information" as UC4
-
-  usecase "Record Social Notes" as UC5
-  usecase "Update Social Case Notes" as UC6
-
-  usecase "View Linked Medical Information" as UC7
-  usecase "Link Social Records to Medical File" as UC8
-
-  usecase "Manage Social Case Information" as UC10
-  usecase "Follow Up Social Case" as UC9
 }
 
-SW --> UC1
-SW --> UC3
-SW --> UC4
-SW --> UC5
-SW --> UC6
-SW --> UC7
-SW --> UC8
-SW --> UC9
-SW --> UC10
-
-UC8 ..> UC1 : <<include>>
+SW -- Dashboard
+SW -- Information
+SW -- Notes
+SW -- Medical
+SW -- FollowUp
+SW -- Reports
 
 @enduml
