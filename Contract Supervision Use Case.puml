@@ -1,44 +1,60 @@
+
 @startuml
 left to right direction
 
 skinparam linetype ortho
 skinparam nodesep 50
 skinparam ranksep 100
-
-
-actor "   Catering Supply\n Contract Supervision" as CSCS
-actor "           Security\n Contract Supervisor" as SCS
-
-
+skinparam packageStyle rectangle
 
 ' =========================================================
-' CONTRACT SUPERVISION
+' ACTORS
 ' =========================================================
 
-rectangle "CONTRACT SUPERVISION" {
-usecase "View Contracts" as UC1
-usecase "Monitor Contract Services" as UC2
-usecase "Monitor Contract Performance" as UC3
-usecase "Record Contract Issues" as UC4
-usecase "Generate Contract Reports" as UC5
+actor "  Contract\n Supervisor" as CS
+
+actor "  Catering Supply\nContract Supervisor" as CSCS
+actor "         Security\nContract Supervisor" as SCS
+actor "Maintenance & Care\nContract Supervisor" as MCS
+
+' =========================================================
+' INHERITANCE
+' =========================================================
+
+CS <|-- CSCS
+CS <|-- SCS
+CS <|-- MCS
+
+' =========================================================
+' CONTRACT MANAGEMENT
+' =========================================================
+
+rectangle "CONTRACT MANAGEMENT" {
+
+usecase "View Contract Dashboard" as UC1
+usecase "Monitor Contract Services & Performance" as UC2
+usecase "Manage Contract Issues" as UC3
+usecase "Contract Reports Management" as UC4
+
 usecase "Monitor Catering Contract" as UC6
 usecase "Monitor Security Contract" as UC7
-
+usecase "Monitor Maintenance & Care Contracts" as UC8
 }
 
+' =========================================================
+' COMMON RESPONSIBILITIES
+' =========================================================
 
-CSCS --> UC1
-CSCS --> UC2
-CSCS --> UC3
-CSCS --> UC4
-CSCS --> UC5
+CS --> UC1
+CS --> UC2
+CS --> UC3
+CS --> UC4
+' =========================================================
+' CONTRACT-SPECIFIC RESPONSIBILITIES
+' =========================================================
+
 CSCS --> UC6
-
-SCS --> UC1
-SCS --> UC2
-SCS --> UC3
-SCS --> UC4
-SCS --> UC5
 SCS --> UC7
+MCS --> UC8
 
 @enduml
