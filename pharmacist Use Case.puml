@@ -6,14 +6,12 @@ actor "Pharmacist" as PHA
 
 rectangle "Pharmacy Management" {
 
-usecase "Access Digital Beneficiary File" as UC1
-usecase "View Medication Orders" as UC2
-usecase "Review Medication Orders & Changes" as UC3
-usecase "View Medication Information" as UC4
-usecase "Prepare Medications" as UC5
-usecase "Dispense & Record Medications" as UC6
-usecase "View Medication History" as UC7
+usecase "View Pharmacy Dashboard" as UC1
+usecase "Reports Pharmacy Management" as UC2
 
+usecase "Manage Medication Orders" as UC3
+usecase "Manage Medication Information" as UC4
+usecase "Manage Medication Dispensing" as UC5
 
 }
 
@@ -22,10 +20,5 @@ PHA --> UC2
 PHA --> UC3
 PHA --> UC4
 PHA --> UC5
-PHA --> UC6
-PHA --> UC7
-
-
-
 
 @enduml
