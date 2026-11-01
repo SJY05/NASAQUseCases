@@ -5,86 +5,28 @@ skinparam backgroundColor white
 skinparam shadowing false
 skinparam packageStyle rectangle
 
-
-
 actor "Nutritionist" as NUT
 
 rectangle "Nutrition Management" {
 
-    usecase "Access Digital\nBeneficiary File" as UC1
+    usecase "Nutrition Reports\nManagement" as Reports
+    usecase "Food Storage Temperature\nManagement" as Temperature
+    usecase "Nutrition Card\nManagement" as Card
+    usecase "Nutritional Assessment\nManagement" as Assessment
+    usecase "Nutrition Plan\nManagement" as Plan
+    usecase "Weight Monitoring\nManagement" as Weight
+    usecase "View Nutritionist\nDashboard" as Dashboard
 
-    usecase "Create Nutrition\nCard" as UC2
-    usecase "Update Nutrition\nCard" as UC3
-    usecase "View Nutrition\nCard" as UC4
-
-    usecase "Record Nutritional\nAssessment" as UC5
-    usecase "Record Height &\nWeight" as UC6
-    usecase "Calculate BMI" as UC7
-    usecase "Record Allergies" as UC8
-    usecase "Record Nutritional\nNeeds" as UC9
-    usecase "Record Protein\nRequirements" as UC10
-
-    usecase "Create Nutrition\nPlan" as UC11
-    usecase "Update Nutrition\nPlan" as UC12
-    usecase "Record Nutrition\nRecommendations" as UC13
-
-    usecase "Record Periodic\nWeight" as UC14
-    usecase "Generate Monthly\nWeight Report" as UC15
-    usecase "Classify Nutritional\nStatus" as UC16
-
-    usecase "Record Refrigerator\nTemperature" as UC17
-    usecase "Record Freezer\nTemperature" as UC18
 }
 
+NUT -- Folder
+NUT -- Card
+NUT -- Assessment
+NUT -- Plan
+NUT -- Weight
+NUT -- Temperature
+NUT -- Reports
+NUT -- Dashboard
 
-' =========================================================
-' ACTOR ASSOCIATIONS
-' =========================================================
-
-NUT --> UC1
-
-NUT --> UC2
-NUT --> UC3
-NUT --> UC4
-
-NUT --> UC5
-NUT --> UC6
-NUT --> UC7
-NUT --> UC8
-NUT --> UC9
-NUT --> UC10
-
-NUT --> UC11
-NUT --> UC12
-NUT --> UC13
-
-NUT --> UC14
-NUT --> UC15
-NUT --> UC16
-
-NUT --> UC17
-NUT --> UC18
-
-
-' =========================================================
-' NUTRITIONAL ASSESSMENT
-' =========================================================
-
-UC5 ..> UC6 : <<include>>
-
-UC7 ..> UC6 : <<include>>
-
-UC8 ..> UC5 : <<extend>>
-UC9 ..> UC5 : <<extend>>
-UC10 ..> UC5 : <<extend>>
-
-
-' =========================================================
-' MONTHLY WEIGHT REPORT
-' =========================================================
-
-UC15 ..> UC14 : <<include>>
-
-UC16 ..> UC15 : <<extend>>
 
 @enduml
