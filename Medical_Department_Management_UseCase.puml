@@ -14,11 +14,6 @@ actor "Nursing Supervisor" as CMS
 actor "Nurse" as N
 actor "Pharmacist" as P
 
-' Layout
-DS -[hidden]down- D
-D -[hidden]right- CMS
-CMS -[hidden]right- N
-N -[hidden]right- P
 
 ' Inheritance
 DS <|-down- D
@@ -109,10 +104,6 @@ note top of DS
   - Manage Staff Tasks
 end note
 
-' Forcing the four tasks to remain in a single horizontal line in front of the supervisor
-UC_Dashboard -[hidden]right- UC_Report
-UC_Report -[hidden]right- DS_Monitor
-DS_Monitor -[hidden]right- DS_ManageTasks
 
 
 @enduml
