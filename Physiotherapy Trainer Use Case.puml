@@ -20,12 +20,12 @@ rectangle "Physiotherapy Training Management" {
 
 }
 
-PT -- UC1
-PT -- UC2
-PT -- UC3
-PT -- UC4
-PT -- UC5
-PT -- UC6
+PT --> UC1
+PT --> UC2
+PT --> UC3
+PT --> UC4
+PT --> UC5
+PT --> UC6
 
 @enduml
 

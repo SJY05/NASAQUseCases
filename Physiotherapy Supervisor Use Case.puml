@@ -24,13 +24,13 @@ rectangle "Physiotherapy Management" {
 
 }
 
-PS -- UC1
-PS -- UC2
-PS -- UC3
-PS -- UC4
-PS -- UC5
-PS -- UC6
-PS -- UC7
-PS -- UC8
+PS --> UC1
+PS --> UC2
+PS --> UC3
+PS --> UC4
+PS --> UC5
+PS --> UC6
+PS --> UC7
+PS --> UC8
 
 @enduml
