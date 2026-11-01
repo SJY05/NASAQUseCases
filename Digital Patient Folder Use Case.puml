@@ -1,0 +1,99 @@
+@startuml
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 45
+
+
+
+
+
+' ================= ACTORS =================
+
+actor "System User" as USER
+
+
+actor "Center Management\n          System" as CM
+actor "    Female Section \nManagement System" as FSM
+actor "Site Management" as SM
+
+actor "Medical Department \n      Management" as MED
+actor "Psychological \n Management" as PSY
+
+actor "Physiotherapy\n Management" as PTS
+actor "Nutrition Management" as NUT
+actor "Physiotherapy Training \n        Management" as PTT
+
+
+actor "Social Case Management" as SW
+actor "   Care & Services \nManagement System" as CSM
+actor "Emergency Management" as EMS
+
+
+rectangle "DIGITAL PATIENT FOLDER MANAGEMENT" {
+
+    usecase "View Patient Folder" as VIEW
+
+    usecase "Update Patient\nInformation" as PERSONAL
+
+    usecase "Manage Medical\nRecord" as MEDICAL
+
+    usecase "Manage Psychological\nRecord" as PSYREC
+
+    usecase "Manage Physiotherapy\nRecord" as PHYSIO
+
+    usecase "Manage Training\nRecord" as TRAINING
+
+    usecase "Manage Nutrition\nRecord" as NUTRITION
+
+    usecase "Manage Social\nRecord" as SOCIAL
+
+    usecase "Manage Care Service\nRecords" as CARE
+
+}
+
+    usecase "  " as SPACE
+    CARE -[hidden]down- SPACE
+
+' ================= ASSOCIATIONS =================
+
+USER --> VIEW
+
+MED --> MEDICAL
+PSY --> PSYREC
+
+PTS --> PHYSIO
+NUT --> NUTRITION
+PTT --> TRAINING
+
+
+SW --> PERSONAL
+SW --> SOCIAL
+
+CSM --> CARE
+
+
+' ================= GENERALIZATION =================
+
+CM --|> USER
+FSM --|> USER
+SM --|> USER
+
+MED --|> USER
+PSY --|> USER
+
+PTS --|> USER
+NUT --|> USER
+PTT --|> USER
+
+
+SW --|> USER
+CSM --|> USER
+EMS --|> USER
+
+
+@enduml
