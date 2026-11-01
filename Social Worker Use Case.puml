@@ -18,11 +18,11 @@ rectangle "Social Case Management" {
 
 }
 
-SW -- Dashboard
-SW -- Information
-SW -- Notes
-SW -- Medical
-SW -- FollowUp
-SW -- Reports
+SW --> Dashboard
+SW --> Information
+SW --> Notes
+SW --> Medical
+SW --> FollowUp
+SW --> Reports
 
 @enduml
