@@ -29,8 +29,8 @@ DS <|-down- P
 rectangle "Medical Department Management" {
 
   ' Supervisor Tasks
-  usecase "View Dashboard" as UC_Dashboard
-  usecase "Reports Management" as UC_Report
+  usecase "View Medical Department Dashboard" as UC_Dashboard
+  usecase "Medical Department Report Management" as UC_Report
   usecase "Monitor & Review Nursing & Pharmacy Tasks" as DS_Monitor
   usecase "Manage Staff Tasks" as DS_ManageTasks
   
@@ -44,7 +44,6 @@ rectangle "Medical Department Management" {
   usecase "Manage Medications" as D_Meds
   usecase "Request Lab Tests" as D_LabTests
   usecase "Manage Medical Referrals" as D_Referral
-  usecase "Generate Annual Report" as D_Report
   usecase "View Emergency History" as D_Emergency
 
   ' Group the three extended tasks together to bring them closer and keep them in one column.
@@ -77,7 +76,6 @@ D --> D_Diagnosis
 D --> D_Meds
 D --> D_LabTests
 D --> D_Referral
-D --> D_Report
 D --> D_Emergency
 
 ' Rounding the extend lines without forcing them downwards
@@ -103,8 +101,8 @@ D_Meds ..> P_Orders : <<include>>
 ' Note above supervisor
 note top of DS
   Inherited by all:
-  - View Dashboard
-  - Manage Reports
+  - View Medical Department Dashboard
+  - Medical Department Report Management
   
   Exclusive to DS (Not Inherited):
   - Monitor & Review Tasks
