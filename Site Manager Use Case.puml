@@ -6,15 +6,14 @@ actor "Site Manager" as SM
 
 rectangle "Site Management" {
 
-  usecase "Access Digital Beneficiary File" as UC1
-  usecase "View Site Dashboard" as UC2
-  usecase "Monitor Daily Operations" as UC3
-  usecase "Monitor Service Providers" as UC4
-  usecase "Monitor Staff Performance" as UC5
-  usecase "Review Service Reports" as UC6
-  usecase "Follow Up Requests" as UC7
-  usecase "Monitor Service Execution" as UC8
-  usecase "Assign Care Staff to Dormitories Based on Needs" as UC9
+  usecase "View Site Manager Dashboard" as UC1
+  usecase "Operations Monitoring Management" as UC2
+  usecase "Request Management" as UC3
+  usecase "Staff Assignment Management" as UC4
+  usecase "Service Report Management" as UC5
+
+
+  
 
 }
 
@@ -23,11 +22,6 @@ SM --> UC2
 SM --> UC3
 SM --> UC4
 SM --> UC5
-SM --> UC6
-SM --> UC7
-SM --> UC8
-SM --> UC9
 
-UC9 ..> UC1 : <<include>>
 
 @enduml
