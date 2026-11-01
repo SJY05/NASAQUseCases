@@ -19,13 +19,13 @@ rectangle "Nutrition Management" {
 
 }
 
-NUT -- Card
-NUT -- Assessment
-NUT -- Plan
-NUT -- Weight
-NUT -- Temperature
-NUT -- Reports
-NUT -- Dashboard
+NUT --> Card
+NUT --> Assessment
+NUT --> Plan
+NUT --> Weight
+NUT --> Temperature
+NUT --> Reports
+NUT --> Dashboard
 
 
 @enduml
