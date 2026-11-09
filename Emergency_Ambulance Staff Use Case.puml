@@ -3,7 +3,7 @@ left to right direction
 skinparam packageStyle rectangle
 
 actor "Emergency / Ambulance Staff" as EA
-actor "Barcode Scanner" as BS
+rectangle "<size:40><&box></size>\nBarcode Scanner" as BS #transparent;line:transparent
 
 rectangle "Emergency Management" {
 
@@ -25,6 +25,8 @@ EA --> UC2
 EA --> UC4
 EA --> UC5
 
-BS --> UC2
+UC2 <-- BS
+UC2 -[hidden]right- BS
 
 @enduml
+
