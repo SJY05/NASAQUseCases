@@ -8,40 +8,23 @@ skinparam linetype ortho
 skinparam nodesep 35
 skinparam ranksep 35
 
-
 actor "Service Monitor" as SM
 
-rectangle "Care & Services Monitoring System" {
+rectangle "Care & Services Management System" {
 
-    usecase "View Care Monitoring\nDashboard" as UC1
+    usecase "View Care Monitoring Dashboard" as UC1
+    usecase "View Dormitories, Beneficiaries\n& Care Staff" as UC2
+    usecase "Review Assigned Care Tasks" as UC3
+    usecase "Monitor Daily Care Services" as UC4
+    usecase "Record Task Status &\nMonitoring Notes" as UC5
+    usecase "Review Service & Task Status" as UC6
+    usecase "Record Care & Cleaning\nMaterial Usage" as UC7
 
-    usecase "View Dormitories" as UC2
+    usecase "Generate & View Reports" as UC8
+    usecase "Download Report" as UC9
 
-    usecase "View Beneficiaries\nby Dormitory" as UC3
-
-    usecase "View Care Staff\nby Dormitory" as UC4
-
-    usecase "Review Assigned\nCare Tasks" as UC5
-
-    usecase "Check Care Task\nCompletion" as UC6
-
-    usecase "Monitor Daily\nCare Services" as UC7
-
-    usecase "Record Task\nStatus" as UC8
-
-    usecase "Record Monitoring\nNotes" as UC9
-
-    usecase "Review Care Task\nStatus" as UC10
-
-    usecase "Review Beneficiary\nService Status" as UC11
-
-    usecase "Record Care & Cleaning Material Usage" as UC12
+    UC9 ..> UC8 : <<extend>>
 }
-
-
-' =========================================================
-' SERVICE MONITOR FUNCTIONS
-' =========================================================
 
 SM --> UC1
 SM --> UC2
@@ -52,7 +35,5 @@ SM --> UC6
 SM --> UC7
 SM --> UC8
 SM --> UC9
-SM --> UC10
-SM --> UC11
-SM --> UC12
+
 @enduml
