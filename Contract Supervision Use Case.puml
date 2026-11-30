@@ -36,9 +36,9 @@ usecase "Monitor Contract Services & Performance" as UC2
 usecase "Manage Contract Issues" as UC3
 usecase "Contract Reports Management" as UC4
 
-usecase "Monitor Catering Contract" as UC6
-usecase "Monitor Security Contract" as UC7
-usecase "Monitor Maintenance & Care Contracts" as UC8
+usecase "Manage Catering Contract" as UC6
+usecase "Manage Security Contract" as UC7
+usecase "Manage Maintenance & Care Contracts" as UC8
 }
 
 ' =========================================================
